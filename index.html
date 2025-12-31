@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Un pequeño libro</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #dbeafe, #fdf2f8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Georgia', serif;
+    }
+
+    .book {
+      width: 90%;
+      max-width: 600px;
+      height: 420px;
+      position: relative;
+      perspective: 1500px;
+    }
+
+    .page {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+      padding: 40px;
+      backface-visibility: hidden;
+      transform-origin: left;
+      transition: transform 1s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+    }
+
+    /* Orden de las hojas */
+    #page1 { z-index: 5; }
+    #page2 { z-index: 4; }
+    #page3 { z-index: 3; }
+    #page4 { z-index: 2; }
+    #page5 { z-index: 1; }
+
+    .page h1 {
+      margin-bottom: 20px;
+      font-size: 28px;
+      color: #374151;
+    }
+
+    .page p {
+      font-size: 18px;
+      line-height: 1.6;
+      color: #4b5563;
+    }
+
+    .page button {
+      margin-top: 30px;
+      align-self: center;
+      padding: 10px 25px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      background: #6366f1;
+      color: white;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .page button:hover {
+      background: #4f46e5;
+    }
+
+    .page.flipped {
+      transform: rotateY(-180deg);
+    }
+  </style>
+</head>
+<body>
+
+<div class="book">
+  <div class="page" id="page1">
+    <h1>Hola, Dayanna</h1>
+    <p>
+      No suelo escribir cosas así,<br>
+      Menos aún sin saber cómo terminarán.<br>
+      Pero a veces vale la pena empezar igual.<br>
+    </p>
+    <button onclick="nextPage()">Siguiente</button>
+  </div>
+
+  <div class="page" id="page2">
+    <h1>Desde la primera vez que te vi</h1>
+    <p>
+      Pasó algo curioso,<br>
+      No fue exagerado,<br>
+      no fue inmediato,<br>
+      solo fue... distinto.<br>
+      Sensaciones difíciles de explicar en palabras.<br>
+      Pero, un código lo facilita.
+    </p>
+    <button onclick="nextPage()">Siguiente</button>
+  </div>
+
+  <div class="page" id="page3">
+    <h1>Es... complejo</h1>
+    <p>
+      Estudio en una facultad conocida por dos cosas:<br>
+      estar en el top de las más odiadas,<br>
+      y tener muchas más ecuaciones que chicas.<br>
+      Supongo que eso explica un poco (bastante) mi torpeza social.
+    </p>
+    <button onclick="nextPage()">Siguiente</button>
+  </div>
+
+  <div class="page" id="page4">
+    <h1>Excusas</h1>
+    <p>
+      Este año, no hemos hablado tanto,<br>
+      como me hubiese gustado.<br>
+      No por falta de ganas.<br>
+      Pero sí por esa "temática"<br>
+      de iniciar conversación por cosas de la U.<br>
+      Es por ello que decidí ir por algo distinto.
+    </p>
+    <button onclick="nextPage()">Siguiente</button>
+  </div>
+
+  <div class="page" id="page5">
+    <h1>¿Me encuentras?</h1>
+    <p>
+      Te he dejado pistas,<br>
+      sin ser demasiado evidente.<br>
+      ¿Un número?<br>
+      Eso sí que sería imprudente.<br>
+      Prefiero no ser tan obvio,<br>
+      sin antes conocerte.<br>
+      ¿Darás con el autor? 
+      Probablemente.
+    </p>
+  </div>
+</div>
+
+<script>
+  let currentPage = 1;
+
+  function nextPage() {
+    const page = document.getElementById("page" + currentPage);
+    if (page) {
+      page.classList.add("flipped");
+      currentPage++;
+    }
+  }
+</script>
+
+</body>
+</html>
